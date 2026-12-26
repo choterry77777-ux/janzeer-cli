@@ -19,7 +19,7 @@ step "version --json";   $JZ version --json | grep -q '"jz"' || fail "version --
 step completion;         $JZ completion bash | grep -q "_jz" || fail completion
 step "config init/show"; $JZ config init >/dev/null && $JZ config show | grep -q "mainnet" || fail config
 step "key derive";       ADDR=$($JZ key derive --json --mnemonic "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about" | sed -n 's/.*"address": "\([^"]*\)".*/\1/p')
-[[ "${ADDR,,}" == "0x06e1c0fa9955a700876f8cb0acc7f13fba9fb8ba" ]] || fail "derive gave $ADDR"
+[[ "$(printf '%s' "$ADDR" | tr '[:upper:]' '[:lower:]')" == "0x06e1c0fa9955a700876f8cb0acc7f13fba9fb8ba" ]] || fail "derive gave $ADDR"
 step "wallet new/show/export (JCA AES-GCM + SecureRandom)"
 $JZ wallet new --name smoke --words 12 --no-show >/dev/null || fail "wallet new"
 $JZ wallet show smoke --verify | grep -q "derived" || fail "wallet show --verify"

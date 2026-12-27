@@ -25,7 +25,7 @@ $JZ wallet new --name smoke --words 12 --no-show >/dev/null || fail "wallet new"
 $JZ wallet show smoke --verify | grep -q "derived" || fail "wallet show --verify"
 $JZ wallet export smoke --blob | grep -q '"ct"' || fail "wallet export --blob"
 WORDS=$($JZ wallet export smoke --reveal --yes --json | sed -n 's/.*"secret": "\([^"]*\)".*/\1/p' | wc -w)
-[[ "$WORDS" == 12 ]] || fail "reveal gave $WORDS words"
+[[ "$WORDS" -eq 12 ]] || fail "reveal gave $WORDS words"
 echo wrong > "$TMP/pw"; set +e; $JZ wallet show smoke --verify >/dev/null 2>&1; rc=$?; set -e; [[ $rc == 8 ]] || fail "wrong password exit $rc (want 8)"
 echo "smoke-pass-1" > "$TMP/pw"
 step "exit codes";       set +e; $JZ --bogus >/dev/null 2>&1; [[ $? == 2 ]] || fail "usage exit"; $JZ wallet show nope >/dev/null 2>&1; [[ $? == 8 ]] || fail "missing wallet exit"; set -e
